@@ -174,6 +174,7 @@ const config = {
 		},
 		{
 			module: "MMM-RAIN-MAP",
+			disabled: true,
 			position: "bottom_right",
 			config: {
 				animationSpeedMs: 450,
@@ -196,6 +197,22 @@ const config = {
 				maxHistoryFrames: 6,
 				radarOpacity: 0.9,
 				updateIntervalInSeconds: 600
+			}
+		},
+		{
+			module: "MMM-CTA-Map",
+			position: "middle_center",
+			config: {
+				lat: 41.889889,
+				lng: -87.634891,
+				apiKey: "${GTFS_REALTIME}",
+				radiusMiles: 1.0,
+				updateInterval: 20000,
+				zoom: 14,
+				mapWidth: "100%",
+				mapHeight: "350px",
+				lines: ["Pink", "Green", "Brown", "Red"],
+				busRoutes: ["37", "66", "125"]
 			}
 		},
 		{
