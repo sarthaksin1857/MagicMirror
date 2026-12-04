@@ -134,14 +134,14 @@ body {
 }
 
 .MMM-CTA {
-	font-size: 1.15em;
+	font-size: 1.4em;
 }
 
 .MMM-CTA td {
-	padding-top: 6px;
-	padding-bottom: 6px;
+	padding-top: 8px;
+	padding-bottom: 8px;
 }
 
 .MMM-CTA .cta-mt-10 {
-	margin-top: 18px;
+	margin-top: 22px;
 }
