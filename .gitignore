@@ -57,10 +57,13 @@ Temporary Items
 # Ignore all modules
 /modules/*
 
-# Ignore users config files but keep the samples.
+# Ignore users config files/secrets but keep layout & samples.
 config/*
+!config/config.js
 !config/config.js.sample
+!config/custom.css
 !config/custom.css.sample
+!config/config.env.sample
 
 # Vim
 ## swap

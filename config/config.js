@@ -1,0 +1,226 @@
+/* MagicMirror² Config
+ *
+ * For more information on how you can configure this file
+ * see https://docs.magicmirror.builders/configuration/introduction.html
+ * and https://docs.magicmirror.builders/modules/configuration.html
+ */
+const config = {
+	address: "localhost",
+	port: 8080,
+	basePath: "/",
+	ipWhitelist: ["127.0.0.1", "::ffff:127.0.0.1", "::1"],
+	trustedProxies: [],
+
+	useHttps: false,
+	httpsPrivateKey: "",
+	httpsCertificate: "",
+
+	language: "en",
+	locale: "en-US",
+
+	logLevel: ["INFO", "LOG", "WARN", "ERROR"],
+	timeFormat: 24,
+	units: "imperial",
+
+	modules: [
+		{
+			module: "alert",
+		},
+		{
+			module: "updatenotification",
+			position: "top_bar"
+		},
+		{
+			module: "clock",
+			position: "top_left",
+			config: {
+				timezone: "America/Chicago"
+			}
+		},
+		{
+			module: "calendar",
+			disabled: true,
+			header: "Upcoming",
+			position: "top_left",
+			config: {
+				maximumEntries: 6,
+				fetchInterval: 5 * 60 * 1000,
+				calendars: [
+					{
+						symbol: "calendar-check",
+						maximumNumberOfDays: 2,
+						url: "${GCAL_PRIVATE_URL}"
+					},
+					{
+						symbol: "futbol",
+						maximumNumberOfDays: 14,
+						url: "https://calendar.google.com/calendar/ical/vbgut32b56uoqg1glv7gbent7nq2t92v%40import.calendar.google.com/public/basic.ics"
+					}
+				]
+			}
+		},
+		{
+			module: "MMM-CTA",
+			header: "CTA Arrivals",
+			position: "bottom_left",
+			config: {
+				busApiKey: "${CTA_BUS_API_KEY}",
+				trainApiKey: "${CTA_TRAIN_API_KEY}",
+				maxResultsBus: 5,
+				maxResultsTrain: 5,
+				showRoute: true,
+				stops: [
+					{
+						type: "bus",
+						id: 14762,
+						name: "Orleans & Grand (NB)"
+					},
+					{
+						type: "train",
+						id: 40460,
+						name: "Merchandise Mart"
+					}
+				]
+			}
+		},
+		{
+			module: "MMM-MyScoreboard",
+			position: "top_right",
+			header: "Scores",
+			config: {
+				showLeagueSeparators: true,
+				colored: true,
+				viewStyle: "smallLogos",
+				showUpcomingGames: true,
+				hideBroadcasts: false,
+				sports: [
+					{
+						league: "NFL",
+						groups: ["NFC North"],
+						teams: ["SF", "KC", "BUF"]
+					},
+					{
+						league: "ESP_LALIGA",
+						label: "La Liga",
+						teams: ["RMA", "BAR", "ATM"]
+					},
+					{
+						league: "English Premier League",
+						label: "Premier League",
+						teams: ["ARS", "MNC", "LIV"]
+					},
+					{
+						league: "UEFA_CHAMPIONS",
+						label: "Champions League",
+						teams: ["RMA"]
+					},
+					{
+						league: "NBA"
+					}
+				]
+			}
+		},
+		{
+			module: "MMM-Polymarket",
+			position: "upper_third",
+			header: "Polymarket US",
+			config: {
+				keyId: "${POLYMARKET_KEY_ID}",
+				secretKey: "${POLYMARKET_SECRET_KEY}",
+				categories: ["politics", "macro", "crypto", "technology", "sports"],
+				minOdds: 0.2,
+				maxOdds: 0.8,
+				maxMarkets: 30,
+				fetchLimit: 200,
+				preferCategories: ["technology"],
+				preferWeight: 3,
+				rotateInterval: 25 * 1000,
+				showDepthChart: false,
+				updateInterval: 5 * 60 * 1000
+			}
+		},
+		{
+			module: "MMM-PagerDuty",
+			disabled: true,
+			position: "top_left",
+			header: "PagerDuty",
+			config: {
+				apiToken: "${PAGERDUTY_API_TOKEN}",
+				serviceNames: ["prod"],
+				excludeServiceNames: ["pre-prod"],
+				maxIncidents: 5,
+				updateInterval: 5 * 60 * 1000,
+				colored: true
+			}
+		},
+		{
+			module: "MMM-Jast",
+			position: "top_left",
+			header: "Stocks",
+			config: {
+				currencyStyle: "symbol",
+				displayMode: "none",
+				showColors: true,
+				showCurrency: true,
+				showChangePercent: true,
+				updateIntervalInSeconds: 300,
+				stocks: [
+					{ name: "IBM", symbol: "IBM" },
+					{ name: "VTI", symbol: "VTI" },
+					{ name: "XLK", symbol: "XLK" },
+					{ name: "ANT", symbol: "ANT" }
+				]
+			}
+		},
+		{
+			module: "MMM-RAIN-MAP",
+			position: "bottom_right",
+			config: {
+				animationSpeedMs: 450,
+				colorizeTime: true,
+				defaultZoomLevel: 14,
+				displayTime: true,
+				displayTimeline: true,
+				displayClockSymbol: true,
+				displayHoursBeforeRain: -1,
+				invertColors: true,
+				provider: "librewxr",
+				markers: [
+					{ lat: 41.88985, lng: -87.63505, color: "red" }
+				],
+				mapPositions: [
+					{ lat: 41.88985, lng: -87.63505, zoom: 14, loops: 1 }
+				],
+				mapHeight: "220px",
+				mapWidth: "220px",
+				maxHistoryFrames: 6,
+				radarOpacity: 0.9,
+				updateIntervalInSeconds: 600
+			}
+		},
+		{
+			module: "weather",
+			position: "bottom_right",
+			config: {
+				weatherProvider: "openmeteo",
+				type: "current",
+				lat: 40.776676,
+				lon: -73.971321
+			}
+		},
+		{
+			module: "weather",
+			position: "bottom_right",
+			header: "Weather Forecast",
+			config: {
+				weatherProvider: "openmeteo",
+				type: "forecast",
+				lat: 40.776676,
+				lon: -73.971321
+			}
+		},
+	]
+};
+
+/*************** DO NOT EDIT THE LINE BELOW ***************/
+if (typeof module !== "undefined") { module.exports = config; }
