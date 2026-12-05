@@ -5,10 +5,18 @@
  * and https://docs.magicmirror.builders/modules/configuration.html
  */
 const config = {
-	address: "localhost",
+	address: "0.0.0.0",
 	port: 8080,
 	basePath: "/",
-	ipWhitelist: ["127.0.0.1", "::ffff:127.0.0.1", "::1"],
+	ipWhitelist: [
+		"127.0.0.1",
+		"::1",
+		"10.0.0.0/8",
+		"172.16.0.0/12",
+		"192.168.0.0/16",
+		"fe80::/10",
+		"fc00::/7"
+	],
 	trustedProxies: [],
 
 	useHttps: false,
@@ -286,7 +294,8 @@ const config = {
 				],
 				fixed: ["alert", "updatenotification", "MMM-SinricPages"],
 				timings: { default: 0 },
-				animationTime: 400
+				animationTime: 400,
+				useLockString: false
 			}
 		},
 		{
@@ -295,6 +304,10 @@ const config = {
 				appKey: "${SINRIC_APP_KEY}",
 				appSecret: "${SINRIC_APP_SECRET}",
 				defaultPage: 0,
+				pages: [
+					{ id: 0, name: "Basic Dashboard", subtitle: "Clock · Stocks · Polymarket · Sports · CTA · Weather" },
+					{ id: 1, name: "Spotify Now Playing", subtitle: "Full-screen album art & live track" }
+				],
 				switches: [
 					{
 						deviceId: "${SINRIC_NOW_PLAYING_DEVICE_ID}",
