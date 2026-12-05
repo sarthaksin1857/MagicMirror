@@ -128,15 +128,15 @@ const config = {
 				keyId: "${POLYMARKET_KEY_ID}",
 				secretKey: "${POLYMARKET_SECRET_KEY}",
 				categories: ["politics", "macro", "crypto", "technology", "sports"],
-				minOdds: 0.2,
-				maxOdds: 0.8,
-				maxMarkets: 30,
+				minOdds: 0.15,
+				maxOdds: 0.85,
+				maxMarkets: 25,
 				fetchLimit: 200,
 				preferCategories: ["technology"],
 				preferWeight: 3,
 				rotateInterval: 25 * 1000,
 				showDepthChart: false,
-				updateInterval: 5 * 60 * 1000
+				updateInterval: 10 * 60 * 1000
 			}
 		},
 		{
