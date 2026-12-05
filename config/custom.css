@@ -32,13 +32,39 @@ header {
 	display: contents;
 }
 
-.region.fullscreen,
+.region.fullscreen.below,
 .region.top.center,
 .region.lower.third,
 .region.bottom.center,
 .region.top.bar > .container,
 .region.bottom.bar > .container {
 	display: none;
+}
+
+.region.fullscreen.above {
+	display: flex;
+	position: fixed;
+	inset: 0;
+	width: 100vw;
+	height: 100vh;
+	align-items: center;
+	justify-content: center;
+	pointer-events: none;
+	z-index: 50;
+}
+
+.region.fullscreen.above:has(.MMM-OnSpotify:not(.hidden)) {
+	background: #000000;
+}
+
+.region.fullscreen.above > .container {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 100%;
+	height: 100%;
+	margin: 0;
+	padding: 0;
 }
 
 .region.top.left,
@@ -345,4 +371,15 @@ header {
 
 .MMM-CTA .cta-mt-10 {
 	margin-top: 22px;
+}
+
+/* Full-screen Spotify Now Playing view (Page 1) */
+.MMM-OnSpotify.module {
+	zoom: 2.9;
+	margin: 0 auto;
+	text-align: left;
+}
+
+.MMM-OnSpotify.module.hidden {
+	display: none !important;
 }

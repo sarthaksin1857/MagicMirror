@@ -245,6 +245,65 @@ const config = {
 				updateInterval: 10
 			}
 		},
+		{
+			module: "MMM-OnSpotify",
+			position: "fullscreen_above",
+			config: {
+				clientID: "${SPOTIFY_CLIENT_ID}",
+				clientSecret: "${SPOTIFY_CLIENT_SECRET}",
+				accessToken: "${SPOTIFY_ACCESS_TOKEN}",
+				refreshToken: "${SPOTIFY_REFRESH_TOKEN}",
+				advertisePlayerTheme: false,
+				displayWhenEmpty: "both",
+				prefersLargeImageSize: true,
+				roundMediaCorners: true,
+				roundProgressBar: true,
+				useColorInProgressBar: true,
+				useColorInTitle: true,
+				useColorInUserData: true,
+				showBlurBackground: true,
+				spotifyCodeExperimentalShow: false,
+				isPlaying: 2,
+				isEmpty: 5,
+				isPlayingHidden: 5,
+				isEmptyHidden: 10
+			}
+		},
+		{
+			module: "MMM-pages",
+			config: {
+				modules: [
+					[
+						"clock",
+						"MMM-Jast",
+						"MMM-Polymarket",
+						"MMM-MyScoreboard",
+						"MMM-CTA-Map",
+						"MMM-CTA",
+						"MMM-PirateSkyForecast"
+					],
+					["MMM-OnSpotify"]
+				],
+				fixed: ["alert", "updatenotification", "MMM-SinricPages"],
+				timings: { default: 0 },
+				animationTime: 400
+			}
+		},
+		{
+			module: "MMM-SinricPages",
+			config: {
+				appKey: "${SINRIC_APP_KEY}",
+				appSecret: "${SINRIC_APP_SECRET}",
+				defaultPage: 0,
+				switches: [
+					{
+						deviceId: "${SINRIC_NOW_PLAYING_DEVICE_ID}",
+						onPage: 1,
+						offPage: 0
+					}
+				]
+			}
+		}
 	]
 };
 
