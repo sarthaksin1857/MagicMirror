@@ -216,24 +216,33 @@ const config = {
 			}
 		},
 		{
-			module: "weather",
+			module: "MMM-PirateSkyForecast",
 			position: "bottom_right",
+			header: "Chicago Weather",
 			config: {
-				weatherProvider: "openmeteo",
-				type: "current",
-				lat: 40.776676,
-				lon: -73.971321
-			}
-		},
-		{
-			module: "weather",
-			position: "bottom_right",
-			header: "Weather Forecast",
-			config: {
-				weatherProvider: "openmeteo",
-				type: "forecast",
-				lat: 40.776676,
-				lon: -73.971321
+				apikey: "${PIRATE_WEATHER_API_KEY}",
+				latitude: 41.889889,
+				longitude: -87.634891,
+				units: "us",
+				iconset: "3c",
+				colored: true,
+				useAnimatedIcons: true,
+				animateMainIconOnly: true,
+				concise: true,
+				forecastLayout: "tiled",
+				showCurrentConditions: true,
+				showExtraCurrentConditions: true,
+				showSummary: true,
+				showHourlyForecast: true,
+				hourlyForecastInterval: 2,
+				maxHourliesToShow: 4,
+				showDailyForecast: true,
+				maxDailiesToShow: 4,
+				showPrecipitation: true,
+				showWind: true,
+				mainIconSize: 90,
+				forecastTiledIconSize: 54,
+				updateInterval: 10
 			}
 		},
 	]

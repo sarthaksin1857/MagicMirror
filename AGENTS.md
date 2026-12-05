@@ -10,7 +10,7 @@ See [DEV_SETUP.md](./DEV_SETUP.md) for local preview (`1080 × 1920` in Chrome D
   - **Row 1:** `top_left` (`clock`, `MMM-Jast`) | `top_right` (`grid-row: 1 / 3`, `MMM-MyScoreboard`).
   - **Row 2:** `upper_third` (`MMM-Polymarket`) | `top_right` (`MMM-MyScoreboard` continues down).
   - **Row 3 (Full-Width Center Band):** `middle_center` (`grid-column: 1 / -1`, `MMM-CTA-Map` spanning `1032px` × `350px`).
-  - **Row 4 (Unified Transit & Weather Footer):** `bottom_left` (`MMM-CTA` train/bus arrivals) | `bottom_right` (`weather` current + forecast), both `align-self: start` tucked directly under the map.
+  - **Row 4 (Unified Transit & Weather Footer):** `bottom_left` (`MMM-CTA` train/bus arrivals) | `bottom_right` (`MMM-PirateSkyForecast` Chicago current + 4h hourly + 4-day tiled weather), both `align-self: start` tucked directly under the map.
 
 ## Portrait Resizing & Resolution Fix (Dec 2026)
 
