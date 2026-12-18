@@ -317,11 +317,11 @@ const config = {
 		},
 		{
 			module: "MMM-NextUp",
-			position: "bottom_right",
+			position: "top_right",
 			header: "Next Up",
 			config: {
-				maxEvents: 7,
-				lookaheadDays: 14,
+				maxEvents: 9,
+				lookaheadDays: 30,
 				updateInterval: 5 * 60 * 1000,
 				calendars: [
 					{
@@ -408,8 +408,9 @@ const config = {
 					{ id: 3, name: "Game Day", subtitle: "Full-screen NFL · EPL · La Liga · UCL" }
 				],
 				swapGroups: [
-					["MMM-PirateSkyForecast", "MMM-MyPlex", "MMM-NextUp"],
+					["MMM-PirateSkyForecast", "MMM-MyPlex"],
 					["MMM-Polymarket", "MMM-PagerDuty"],
+					["MMM-MyScoreboard", "MMM-NextUp"],
 					["MMM-CTA-Map", "MMM-LinksysNet", "MMM-FlightRadar"]
 				],
 				presence: {
@@ -421,21 +422,31 @@ const config = {
 				},
 				schedule: {
 					enabled: true,
-					applyOnBoot: false,
+					applyOnBoot: true,
 					presets: [
 						{
-							id: "morning",
-							label: "Morning",
-							subtitle: "9:00 AM · CTA Map + Weather",
+							id: "workday",
+							label: "Workday",
+							subtitle: "Mon–Fri 9 AM · PagerDuty · Calendar · CTA · Weather",
+							days: [1, 2, 3, 4, 5],
 							time: "09:00",
-							show: ["MMM-CTA-Map", "MMM-PirateSkyForecast"]
+							show: ["MMM-PagerDuty", "MMM-NextUp", "MMM-CTA-Map", "MMM-PirateSkyForecast"]
+						},
+						{
+							id: "weekend",
+							label: "Weekend",
+							subtitle: "Sat–Sun 9 AM · Sports · Polymarket · CTA · Weather",
+							days: [0, 6],
+							time: "09:00",
+							show: ["MMM-Polymarket", "MMM-MyScoreboard", "MMM-CTA-Map", "MMM-PirateSkyForecast"]
 						},
 						{
 							id: "evening",
 							label: "Evening",
-							subtitle: "6:00 PM · Flight Radar + Plex",
+							subtitle: "6:00 PM · Sports · Polymarket · Flights · Plex",
+							days: [0, 1, 2, 3, 4, 5, 6],
 							time: "18:00",
-							show: ["MMM-FlightRadar", "MMM-MyPlex"]
+							show: ["MMM-Polymarket", "MMM-MyScoreboard", "MMM-FlightRadar", "MMM-MyPlex"]
 						}
 					]
 				},
