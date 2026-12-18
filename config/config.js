@@ -146,8 +146,7 @@ const config = {
 		},
 		{
 			module: "MMM-PagerDuty",
-			disabled: true,
-			position: "top_left",
+			position: "upper_third",
 			header: "PagerDuty",
 			config: {
 				apiToken: "${PAGERDUTY_API_TOKEN}",
@@ -344,7 +343,10 @@ const config = {
 					{ id: 0, name: "Basic Dashboard", subtitle: "Clock · Stocks · Polymarket · Sports · CTA · Weather" },
 					{ id: 1, name: "Spotify Now Playing", subtitle: "Full-screen album art & live track" }
 				],
-				swapGroups: [["MMM-PirateSkyForecast", "MMM-MyPlex"]],
+				swapGroups: [
+					["MMM-PirateSkyForecast", "MMM-MyPlex"],
+					["MMM-Polymarket", "MMM-PagerDuty"]
+				],
 				displaySwitch: {
 					deviceId: "${SINRIC_DISPLAY_DEVICE_ID}",
 					output: "HDMI-A-1",
