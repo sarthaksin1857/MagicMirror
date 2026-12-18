@@ -247,7 +247,12 @@ const config = {
 				clientSecret: "${SPOTIFY_CLIENT_SECRET}",
 				accessToken: "${SPOTIFY_ACCESS_TOKEN}",
 				refreshToken: "${SPOTIFY_REFRESH_TOKEN}",
-				updateInterval: 5000
+				updateInterval: 5000,
+				nanoleaf: {
+					host: "${NANOLEAF_HOST}",
+					token: "${NANOLEAF_AUTH_TOKEN}",
+					enabled: true
+				}
 			}
 		},
 		{
