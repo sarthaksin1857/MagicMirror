@@ -121,9 +121,6 @@ const config = {
 						league: "UEFA_CHAMPIONS",
 						label: "Champions League",
 						teams: ["RMA"]
-					},
-					{
-						league: "NBA"
 					}
 				]
 			}
@@ -254,6 +251,29 @@ const config = {
 			}
 		},
 		{
+			module: "MMM-MyPlex",
+			position: "bottom_right",
+			header: "Plex Recently Added",
+			config: {
+				server: "${PLEX_SERVER_HOST}",
+				port: 443,
+				https: true,
+				token: "${PLEX_TOKEN}",
+				serverName: "Plex",
+				showRecentlyAddedMovies: true,
+				showRecentlyAddedEpisodes: true,
+				showNowStreaming: false,
+				recentlyAddedMovieLimit: 8,
+				recentlyAddedEpisodeLimit: 8,
+				lookbackDays: 30,
+				slideInterval: 12 * 1000,
+				slideOrder: "random",
+				layoutMode: "big",
+				orientation: "vertical",
+				cardLayout: "left"
+			}
+		},
+		{
 			module: "MMM-OnSpotify",
 			position: "fullscreen_above",
 			config: {
@@ -308,6 +328,7 @@ const config = {
 					{ id: 0, name: "Basic Dashboard", subtitle: "Clock · Stocks · Polymarket · Sports · CTA · Weather" },
 					{ id: 1, name: "Spotify Now Playing", subtitle: "Full-screen album art & live track" }
 				],
+				swapGroups: [["MMM-PirateSkyForecast", "MMM-MyPlex"]],
 				switches: [
 					{
 						deviceId: "${SINRIC_NOW_PLAYING_DEVICE_ID}",
