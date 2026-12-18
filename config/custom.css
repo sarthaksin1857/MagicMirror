@@ -23,6 +23,10 @@ body {
 	box-sizing: border-box;
 }
 
+body:has(.region.lower.third .module:not(.hidden)) {
+	grid-template-rows: auto minmax(0, 1fr) auto auto auto;
+}
+
 header {
 	line-height: 1.25;
 }
@@ -34,11 +38,21 @@ header {
 
 .region.fullscreen.below,
 .region.top.center,
-.region.lower.third,
 .region.bottom.center,
 .region.top.bar > .container,
 .region.bottom.bar > .container {
 	display: none;
+}
+
+.region.lower.third {
+	display: none;
+	grid-column: 1 / -1;
+	grid-row: 3;
+	text-align: left;
+}
+
+.region.lower.third:has(.module:not(.hidden)) {
+	display: block;
 }
 
 .region.fullscreen.above {
@@ -137,6 +151,16 @@ header {
 	grid-column: 1 / -1;
 	grid-row: 4;
 	text-align: center;
+}
+
+body:has(.region.lower.third .module:not(.hidden)) .region.middle.center {
+	grid-row: 4;
+}
+
+body:has(.region.lower.third .module:not(.hidden)) .region.bottom.left,
+body:has(.region.lower.third .module:not(.hidden)) .region.bottom.right,
+body:has(.region.lower.third .module:not(.hidden)) .region.bottom.bar > .container {
+	grid-row: 5;
 }
 
 /* Sports scoreboard — scaled & much taller vertically for 1080 × 1920 */

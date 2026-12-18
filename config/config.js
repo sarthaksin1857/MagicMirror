@@ -232,6 +232,17 @@ const config = {
 			}
 		},
 		{
+			module: "MMM-MiniSpotify",
+			position: "lower_third",
+			config: {
+				clientID: "${SPOTIFY_CLIENT_ID}",
+				clientSecret: "${SPOTIFY_CLIENT_SECRET}",
+				accessToken: "${SPOTIFY_ACCESS_TOKEN}",
+				refreshToken: "${SPOTIFY_REFRESH_TOKEN}",
+				updateInterval: 5000
+			}
+		},
+		{
 			module: "MMM-CTA-Map",
 			position: "middle_center",
 			config: {
@@ -427,10 +438,10 @@ const config = {
 						{
 							id: "workday",
 							label: "Workday",
-							subtitle: "Mon–Fri 9 AM · PagerDuty · Calendar · CTA · Weather",
+							subtitle: "Mon–Fri 9 AM · PagerDuty · Calendar · Spotify · CTA · Weather",
 							days: [1, 2, 3, 4, 5],
 							time: "09:00",
-							show: ["MMM-PagerDuty", "MMM-NextUp", "MMM-CTA-Map", "MMM-PirateSkyForecast"]
+							show: ["MMM-PagerDuty", "MMM-NextUp", "MMM-MiniSpotify", "MMM-CTA-Map", "MMM-PirateSkyForecast"]
 						},
 						{
 							id: "weekend",
@@ -438,7 +449,8 @@ const config = {
 							subtitle: "Sat–Sun 9 AM · Sports · Polymarket · CTA · Weather",
 							days: [0, 6],
 							time: "09:00",
-							show: ["MMM-Polymarket", "MMM-MyScoreboard", "MMM-CTA-Map", "MMM-PirateSkyForecast"]
+							show: ["MMM-Polymarket", "MMM-MyScoreboard", "MMM-CTA-Map", "MMM-PirateSkyForecast"],
+							hide: ["MMM-MiniSpotify"]
 						},
 						{
 							id: "evening",
@@ -446,7 +458,8 @@ const config = {
 							subtitle: "6:00 PM · Sports · Polymarket · Flights · Plex",
 							days: [0, 1, 2, 3, 4, 5, 6],
 							time: "18:00",
-							show: ["MMM-Polymarket", "MMM-MyScoreboard", "MMM-FlightRadar", "MMM-MyPlex"]
+							show: ["MMM-Polymarket", "MMM-MyScoreboard", "MMM-FlightRadar", "MMM-MyPlex"],
+							hide: ["MMM-MiniSpotify"]
 						}
 					]
 				},

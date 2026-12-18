@@ -67,6 +67,7 @@ Don't rely only on HTTP status codes or DOM counts — **always render and inspe
 - `modules/MMM-NextUp` → `git@github.com:sarthaksin1857/MMM-NextUp.git`
 - `modules/MMM-AmbientArt` → `git@github.com:sarthaksin1857/MMM-AmbientArt.git`
 - `modules/MMM-GameDay` → `git@github.com:sarthaksin1857/MMM-GameDay.git`
+- `modules/MMM-MiniSpotify` → `git@github.com:sarthaksin1857/MMM-MiniSpotify.git`
 
 ## Syncing to the Pi Safely
 
