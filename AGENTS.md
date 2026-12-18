@@ -61,6 +61,7 @@ Don't rely only on HTTP status codes or DOM counts — **always render and inspe
 - `modules/MMM-PagerDuty` → `git@github.com:sarthaksin1857/MMM-PagerDuty.git`
 - `modules/MMM-CTA-Map` → `git@github.com:sarthaksin1857/MMM-CTA-Map.git`
 - `modules/MMM-SinricPages` → `git@github.com:sarthaksin1857/MMM-SinricPages.git`
+- `modules/MMM-LiveStocks` → `git@github.com:sarthaksin1857/MMM-LiveStocks.git`
 
 ## Syncing to the Pi Safely
 

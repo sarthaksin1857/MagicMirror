@@ -160,6 +160,7 @@ const config = {
 		},
 		{
 			module: "MMM-Jast",
+			disabled: true,
 			position: "top_left",
 			header: "Stocks",
 			config: {
@@ -175,6 +176,21 @@ const config = {
 					{ name: "XLK", symbol: "XLK" },
 					{ name: "ANT", symbol: "ANT" }
 				]
+			}
+		},
+		{
+			module: "MMM-LiveStocks",
+			position: "top_left",
+			header: "Stocks",
+			config: {
+				stocks: [
+					{ name: "IBM", symbol: "IBM" },
+					{ name: "VTI", symbol: "VTI" },
+					{ name: "XLK", symbol: "XLK" },
+					{ name: "ANT", symbol: "ANT" }
+				],
+				showSparkline: true,
+				showLiveDot: true
 			}
 		},
 		{
@@ -303,7 +319,7 @@ const config = {
 				modules: [
 					[
 						"clock",
-						"MMM-Jast",
+						"MMM-LiveStocks",
 						"MMM-Polymarket",
 						"MMM-MyScoreboard",
 						"MMM-CTA-Map",
