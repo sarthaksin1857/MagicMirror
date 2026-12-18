@@ -46,6 +46,14 @@ const config = {
 			}
 		},
 		{
+			module: "MMM-SkyCycle",
+			position: "top_left",
+			config: {
+				lat: 41.889889,
+				lng: -87.634891
+			}
+		},
+		{
 			module: "calendar",
 			disabled: true,
 			header: "Upcoming",
@@ -331,7 +339,7 @@ const config = {
 			position: "top_right",
 			header: "Next Up",
 			config: {
-				maxEvents: 9,
+				maxEvents: 5,
 				lookaheadDays: 30,
 				updateInterval: 5 * 60 * 1000,
 				calendars: [
@@ -341,6 +349,18 @@ const config = {
 						url: "${GCAL_PRIVATE_URL}"
 					}
 				]
+			}
+		},
+		{
+			module: "MMM-HackerNews",
+			position: "top_right",
+			header: "Hacker News",
+			config: {
+				feed: "top",
+				poolSize: 15,
+				maxVisible: 5,
+				rotateInterval: 20 * 1000,
+				updateInterval: 10 * 60 * 1000
 			}
 		},
 		{
@@ -389,6 +409,7 @@ const config = {
 				modules: [
 					[
 						"clock",
+						"MMM-SkyCycle",
 						"MMM-LiveStocks",
 						"MMM-Polymarket",
 						"MMM-MyScoreboard",
@@ -422,6 +443,7 @@ const config = {
 					["MMM-PirateSkyForecast", "MMM-MyPlex"],
 					["MMM-Polymarket", "MMM-PagerDuty"],
 					["MMM-MyScoreboard", "MMM-NextUp"],
+					["MMM-MyScoreboard", "MMM-HackerNews"],
 					["MMM-CTA-Map", "MMM-LinksysNet", "MMM-FlightRadar"]
 				],
 				presence: {
@@ -438,10 +460,10 @@ const config = {
 						{
 							id: "workday",
 							label: "Workday",
-							subtitle: "Mon–Fri 9 AM · PagerDuty · Calendar · Spotify · Flights · Weather",
+							subtitle: "Mon–Fri 9 AM · PagerDuty · Calendar · HN · Spotify · Flights · Weather",
 							days: [1, 2, 3, 4, 5],
 							time: "09:00",
-							show: ["MMM-PagerDuty", "MMM-NextUp", "MMM-MiniSpotify", "MMM-FlightRadar", "MMM-PirateSkyForecast"]
+							show: ["MMM-PagerDuty", "MMM-NextUp", "MMM-HackerNews", "MMM-MiniSpotify", "MMM-FlightRadar", "MMM-PirateSkyForecast"]
 						},
 						{
 							id: "weekend",
