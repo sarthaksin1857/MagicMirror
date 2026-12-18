@@ -438,10 +438,10 @@ const config = {
 						{
 							id: "workday",
 							label: "Workday",
-							subtitle: "Mon–Fri 9 AM · PagerDuty · Calendar · Spotify · CTA · Weather",
+							subtitle: "Mon–Fri 9 AM · PagerDuty · Calendar · Spotify · Flights · Weather",
 							days: [1, 2, 3, 4, 5],
 							time: "09:00",
-							show: ["MMM-PagerDuty", "MMM-NextUp", "MMM-MiniSpotify", "MMM-CTA-Map", "MMM-PirateSkyForecast"]
+							show: ["MMM-PagerDuty", "MMM-NextUp", "MMM-MiniSpotify", "MMM-FlightRadar", "MMM-PirateSkyForecast"]
 						},
 						{
 							id: "weekend",
