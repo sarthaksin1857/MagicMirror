@@ -345,6 +345,12 @@ const config = {
 					{ id: 1, name: "Spotify Now Playing", subtitle: "Full-screen album art & live track" }
 				],
 				swapGroups: [["MMM-PirateSkyForecast", "MMM-MyPlex"]],
+				displaySwitch: {
+					deviceId: "${SINRIC_DISPLAY_DEVICE_ID}",
+					output: "HDMI-A-1",
+					mode: "1920x1080",
+					transform: "90"
+				},
 				switches: [
 					{
 						deviceId: "${SINRIC_NOW_PLAYING_DEVICE_ID}",
