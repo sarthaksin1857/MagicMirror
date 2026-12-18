@@ -158,6 +158,18 @@ const config = {
 			}
 		},
 		{
+			module: "MMM-LinksysNet",
+			position: "middle_center",
+			header: "Home Network",
+			config: {
+				routerHost: "10.107.8.251",
+				password: "${LINKSYS_PASSWORD}",
+				updateInterval: 15 * 1000,
+				maxVisibleDevices: 6,
+				rotateDevicesInterval: 12 * 1000
+			}
+		},
+		{
 			module: "MMM-Jast",
 			disabled: true,
 			position: "top_left",
@@ -345,7 +357,8 @@ const config = {
 				],
 				swapGroups: [
 					["MMM-PirateSkyForecast", "MMM-MyPlex"],
-					["MMM-Polymarket", "MMM-PagerDuty"]
+					["MMM-Polymarket", "MMM-PagerDuty"],
+					["MMM-CTA-Map", "MMM-LinksysNet"]
 				],
 				displaySwitch: {
 					deviceId: "${SINRIC_DISPLAY_DEVICE_ID}",

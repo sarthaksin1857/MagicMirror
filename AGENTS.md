@@ -62,6 +62,7 @@ Don't rely only on HTTP status codes or DOM counts — **always render and inspe
 - `modules/MMM-CTA-Map` → `git@github.com:sarthaksin1857/MMM-CTA-Map.git`
 - `modules/MMM-SinricPages` → `git@github.com:sarthaksin1857/MMM-SinricPages.git`
 - `modules/MMM-LiveStocks` → `git@github.com:sarthaksin1857/MMM-LiveStocks.git`
+- `modules/MMM-LinksysNet` → `git@github.com:sarthaksin1857/MMM-LinksysNet.git`
 
 ## Syncing to the Pi Safely
 
