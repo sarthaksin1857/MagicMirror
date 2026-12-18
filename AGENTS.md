@@ -63,6 +63,10 @@ Don't rely only on HTTP status codes or DOM counts — **always render and inspe
 - `modules/MMM-SinricPages` → `git@github.com:sarthaksin1857/MMM-SinricPages.git`
 - `modules/MMM-LiveStocks` → `git@github.com:sarthaksin1857/MMM-LiveStocks.git`
 - `modules/MMM-LinksysNet` → `git@github.com:sarthaksin1857/MMM-LinksysNet.git`
+- `modules/MMM-FlightRadar` → `git@github.com:sarthaksin1857/MMM-FlightRadar.git`
+- `modules/MMM-NextUp` → `git@github.com:sarthaksin1857/MMM-NextUp.git`
+- `modules/MMM-AmbientArt` → `git@github.com:sarthaksin1857/MMM-AmbientArt.git`
+- `modules/MMM-GameDay` → `git@github.com:sarthaksin1857/MMM-GameDay.git`
 
 ## Syncing to the Pi Safely
 

@@ -248,6 +248,21 @@ const config = {
 			}
 		},
 		{
+			module: "MMM-FlightRadar",
+			position: "middle_center",
+			config: {
+				lat: 41.889889,
+				lng: -87.634891,
+				radiusNm: 22,
+				zoom: 10.6,
+				mapWidth: "100%",
+				mapHeight: "350px",
+				updateInterval: 10 * 1000,
+				maxAircraft: 45,
+				maxLabels: 5
+			}
+		},
+		{
 			module: "MMM-PirateSkyForecast",
 			position: "bottom_right",
 			header: "Chicago Weather",
@@ -301,6 +316,23 @@ const config = {
 			}
 		},
 		{
+			module: "MMM-NextUp",
+			position: "bottom_right",
+			header: "Next Up",
+			config: {
+				maxEvents: 7,
+				lookaheadDays: 14,
+				updateInterval: 5 * 60 * 1000,
+				calendars: [
+					{
+						name: "Personal",
+						color: "#38bdf8",
+						url: "${GCAL_PRIVATE_URL}"
+					}
+				]
+			}
+		},
+		{
 			module: "MMM-OnSpotify",
 			position: "fullscreen_above",
 			config: {
@@ -325,6 +357,22 @@ const config = {
 			}
 		},
 		{
+			module: "MMM-AmbientArt",
+			position: "fullscreen_above",
+			config: {
+				rotateInterval: 4 * 60 * 1000,
+				showClock: true,
+				showPlacard: true
+			}
+		},
+		{
+			module: "MMM-GameDay",
+			position: "fullscreen_above",
+			config: {
+				updateInterval: 45 * 1000
+			}
+		},
+		{
 			module: "MMM-pages",
 			config: {
 				modules: [
@@ -337,7 +385,9 @@ const config = {
 						"MMM-CTA",
 						"MMM-PirateSkyForecast"
 					],
-					["MMM-OnSpotify"]
+					["MMM-OnSpotify"],
+					["MMM-AmbientArt"],
+					["MMM-GameDay"]
 				],
 				fixed: ["alert", "updatenotification", "MMM-SinricPages"],
 				timings: { default: 0 },
@@ -353,13 +403,42 @@ const config = {
 				defaultPage: 0,
 				pages: [
 					{ id: 0, name: "Basic Dashboard", subtitle: "Clock · Stocks · Polymarket · Sports · CTA · Weather" },
-					{ id: 1, name: "Spotify Now Playing", subtitle: "Full-screen album art & live track" }
+					{ id: 1, name: "Spotify Now Playing", subtitle: "Full-screen album art & live track" },
+					{ id: 2, name: "Ambient Art", subtitle: "Museum Open Access · Portrait Gallery" },
+					{ id: 3, name: "Game Day", subtitle: "Full-screen NFL · EPL · La Liga · UCL" }
 				],
 				swapGroups: [
-					["MMM-PirateSkyForecast", "MMM-MyPlex"],
+					["MMM-PirateSkyForecast", "MMM-MyPlex", "MMM-NextUp"],
 					["MMM-Polymarket", "MMM-PagerDuty"],
-					["MMM-CTA-Map", "MMM-LinksysNet"]
+					["MMM-CTA-Map", "MMM-LinksysNet", "MMM-FlightRadar"]
 				],
+				presence: {
+					enabled: true,
+					targetNames: ["Sarthak-iPhone"],
+					targetMacs: ["C2:EB:8A:58:E7:16"],
+					awayTimeoutMinutes: 10,
+					quietHours: { start: "00:00", end: "09:00" }
+				},
+				schedule: {
+					enabled: true,
+					applyOnBoot: false,
+					presets: [
+						{
+							id: "morning",
+							label: "Morning",
+							subtitle: "9:00 AM · CTA Map + Weather",
+							time: "09:00",
+							show: ["MMM-CTA-Map", "MMM-PirateSkyForecast"]
+						},
+						{
+							id: "evening",
+							label: "Evening",
+							subtitle: "6:00 PM · Flight Radar + Plex",
+							time: "18:00",
+							show: ["MMM-FlightRadar", "MMM-MyPlex"]
+						}
+					]
+				},
 				displaySwitch: {
 					deviceId: "${SINRIC_DISPLAY_DEVICE_ID}",
 					output: "HDMI-A-1",
