@@ -102,6 +102,15 @@ header {
 	padding: 0;
 }
 
+.region.top.left,
+.region.top.right,
+.region.upper.third,
+.region.lower.third,
+.region.bottom.left,
+.region.bottom.right {
+	contain: layout style paint;
+}
+
 .region.top.left {
 	grid-column: 1;
 	grid-row: 1;
@@ -428,7 +437,6 @@ body:has(.region.lower.third .module:not(.hidden)) .region.bottom.bar > .contain
 	max-width: 165px;
 	height: auto;
 	border-radius: 8px;
-	box-shadow: 0 4px 16px rgba(0, 0, 0, 0.7);
 }
 
 .MMM-MyPlex .mmm-myplex-text {
@@ -465,5 +473,24 @@ body:has(.region.lower.third .module:not(.hidden)) .region.bottom.bar > .contain
 }
 
 .MMM-OnSpotify.module.hidden {
+	display: none !important;
+}
+
+/* Disable continuous software width-transition repaints on Page 1 progress bar */
+.ONSP-Base .player .footer .bar {
+	transition: none !important;
+}
+
+/* Remove hidden swapped modules from Blink's layout/compositor tree on Pi 3B */
+.MMM-CTA-Map.module.hidden,
+.MMM-FlightRadar.module.hidden,
+.MMM-LinksysNet.module.hidden,
+.MMM-MyScoreboard.module.hidden,
+.MMM-PirateSkyForecast.module.hidden,
+.MMM-MyPlex.module.hidden,
+.MMM-Polymarket.module.hidden,
+.MMM-PagerDuty.module.hidden,
+.MMM-NextUp.module.hidden,
+.MMM-HackerNews.module.hidden {
 	display: none !important;
 }

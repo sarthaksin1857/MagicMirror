@@ -26,7 +26,7 @@ const config = {
 	language: "en",
 	locale: "en-US",
 
-	logLevel: ["INFO", "LOG", "WARN", "ERROR"],
+	logLevel: ["WARN", "ERROR"],
 	timeFormat: 24,
 	units: "imperial",
 
@@ -36,6 +36,7 @@ const config = {
 		},
 		{
 			module: "updatenotification",
+			disabled: true,
 			position: "top_bar"
 		},
 		{
@@ -112,8 +113,7 @@ const config = {
 				sports: [
 					{
 						league: "NFL",
-						groups: ["NFC North"],
-						teams: ["SF", "KC", "BUF"]
+						teams: ["SF", "KC", "BUF", "CHI", "DET", "GB", "MIN"]
 					},
 					{
 						league: "ESP_LALIGA",
@@ -144,7 +144,7 @@ const config = {
 				minOdds: 0.15,
 				maxOdds: 0.85,
 				maxMarkets: 25,
-				fetchLimit: 200,
+				fetchLimit: 90,
 				preferCategories: ["technology"],
 				preferWeight: 3,
 				rotateInterval: 25 * 1000,
@@ -247,7 +247,7 @@ const config = {
 				clientSecret: "${SPOTIFY_CLIENT_SECRET}",
 				accessToken: "${SPOTIFY_ACCESS_TOKEN}",
 				refreshToken: "${SPOTIFY_REFRESH_TOKEN}",
-				updateInterval: 5000,
+				updateInterval: 8000,
 				nanoleaf: {
 					host: "${NANOLEAF_HOST}",
 					token: "${NANOLEAF_AUTH_TOKEN}",
@@ -281,8 +281,8 @@ const config = {
 				zoom: 10.6,
 				mapWidth: "100%",
 				mapHeight: "350px",
-				updateInterval: 10 * 1000,
-				maxAircraft: 45,
+				updateInterval: 25 * 1000,
+				maxAircraft: 30,
 				maxLabels: 5
 			}
 		},
@@ -297,8 +297,9 @@ const config = {
 				units: "us",
 				iconset: "3c",
 				colored: true,
-				useAnimatedIcons: true,
-				animateMainIconOnly: true,
+				useAnimatedIcons: false,
+				animateMainIconOnly: false,
+				updateFadeSpeed: 0,
 				concise: true,
 				forecastLayout: "tiled",
 				showCurrentConditions: true,
@@ -313,7 +314,7 @@ const config = {
 				showWind: true,
 				mainIconSize: 90,
 				forecastTiledIconSize: 54,
-				updateInterval: 10
+				updateInterval: 15
 			}
 		},
 		{
@@ -329,10 +330,12 @@ const config = {
 				showRecentlyAddedMovies: true,
 				showRecentlyAddedEpisodes: true,
 				showNowStreaming: false,
-				recentlyAddedMovieLimit: 8,
-				recentlyAddedEpisodeLimit: 8,
+				recentlyAddedMovieLimit: 6,
+				recentlyAddedEpisodeLimit: 6,
 				lookbackDays: 30,
-				slideInterval: 12 * 1000,
+				recentlyAddedUpdateInterval: 30 * 60 * 1000,
+				fadeSpeed: 0,
+				slideInterval: 20 * 1000,
 				slideOrder: "random",
 				layoutMode: "big",
 				orientation: "vertical",
@@ -377,19 +380,20 @@ const config = {
 				accessToken: "${SPOTIFY_ACCESS_TOKEN}",
 				refreshToken: "${SPOTIFY_REFRESH_TOKEN}",
 				advertisePlayerTheme: false,
-				displayWhenEmpty: "both",
+				displayWhenEmpty: "logo",
 				prefersLargeImageSize: true,
 				roundMediaCorners: true,
 				roundProgressBar: true,
-				useColorInProgressBar: true,
-				useColorInTitle: true,
-				useColorInUserData: true,
-				showBlurBackground: true,
+				useColorInProgressBar: false,
+				useColorInTitle: false,
+				useColorInUserData: false,
+				showBlurBackground: false,
+				textAnimations: false,
 				spotifyCodeExperimentalShow: false,
-				isPlaying: 2,
-				isEmpty: 5,
-				isPlayingHidden: 5,
-				isEmptyHidden: 10
+				isPlaying: 3,
+				isEmpty: 8,
+				isPlayingHidden: 3600,
+				isEmptyHidden: 3600
 			}
 		},
 		{
@@ -426,9 +430,9 @@ const config = {
 					["MMM-AmbientArt"],
 					["MMM-GameDay"]
 				],
-				fixed: ["alert", "updatenotification", "MMM-SinricPages"],
+				fixed: ["alert", "MMM-SinricPages"],
 				timings: { default: 0 },
-				animationTime: 400,
+				animationTime: 0,
 				useLockString: false
 			}
 		},
@@ -482,11 +486,10 @@ const config = {
 						{
 							id: "evening",
 							label: "Evening",
-							subtitle: "6:00 PM · Sports · Polymarket · Flights · Plex",
+							subtitle: "6:00 PM · Sports · Polymarket · Spotify · Flights · Plex",
 							days: [0, 1, 2, 3, 4, 5, 6],
 							time: "18:00",
-							show: ["MMM-Polymarket", "MMM-MyScoreboard", "MMM-FlightRadar", "MMM-MyPlex"],
-							hide: ["MMM-MiniSpotify"]
+							show: ["MMM-Polymarket", "MMM-MyScoreboard", "MMM-MiniSpotify", "MMM-FlightRadar", "MMM-MyPlex"]
 						}
 					]
 				},

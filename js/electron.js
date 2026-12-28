@@ -126,6 +126,19 @@ const createWindow = () => {
 		mainWindow = null;
 	});
 
+	// Auto-recover if the Chromium renderer process crashes or is OOM-killed
+	mainWindow.webContents.on("render-process-gone", (event, details) => {
+		if (details.reason === "clean-exit") return;
+		Log.error(`Renderer process gone (${details.reason}, exitCode=${details.exitCode}); recreating window in 3s...`);
+		setTimeout(() => {
+			if (mainWindow && !mainWindow.isDestroyed()) {
+				mainWindow.destroy();
+			} else if (!mainWindow) {
+				createWindow();
+			}
+		}, 3000);
+	});
+
 	//remove response headers that prevent sites of being embedded into iframes if configured
 	mainWindow.webContents.session.webRequest.onHeadersReceived((details, callback) => {
 		let curHeaders = details.responseHeaders;
