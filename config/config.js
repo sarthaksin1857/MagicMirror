@@ -458,7 +458,7 @@ const config = {
 				presence: {
 					enabled: true,
 					targetNames: ["Sarthak-iPhone"],
-					targetMacs: ["C2:EB:8A:58:E7:16"],
+					targetMacs: ["E6:83:AB:9F:B8:C5", "FA:E6:44:A4:A1:F1"],
 					awayTimeoutMinutes: 10,
 					quietHours: { start: "00:00", end: "09:00" }
 				},
