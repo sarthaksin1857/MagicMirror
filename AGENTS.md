@@ -43,7 +43,7 @@ See [DEV_SETUP.md](./DEV_SETUP.md) for local preview (`1080 × 1920` in Chrome D
 - **Day-of-Week Schedule Presets (`config/config.js`):**
   - **Workday (Mon–Fri, `09:00`):** `MMM-PagerDuty`, `MMM-NextUp`, `MMM-HackerNews`, `MMM-MiniSpotify`, `MMM-FlightRadar`, `MMM-PirateSkyForecast`
   - **Weekend (Sat–Sun, `09:00`):** `MMM-Polymarket`, `MMM-MyScoreboard`, `MMM-CTA-Map`, `MMM-PirateSkyForecast` (hides `MMM-MiniSpotify`)
-  - **Evening (Daily, `18:00`):** `MMM-Polymarket`, `MMM-MyScoreboard`, `MMM-FlightRadar`, `MMM-MyPlex` (hides `MMM-MiniSpotify`)
+  - **Evening (Daily, `18:00`):** `MMM-Polymarket`, `MMM-MyScoreboard`, `MMM-MiniSpotify`, `MMM-FlightRadar`, `MMM-MyPlex`
   - **Override preservation:** `node_helper.js` keeps `lastScheduledPresetId` (time boundary) separate from `activePresetId` (currently active/manual preset) so manual taps on `/remote` are never reverted on subsequent presence ticks. Returning from Pages 1–3 to Page 0 re-applies `activePresetId`.
   - **Multi-group `swapGroups`:** `MMM-SinricPages.js` uses `.filter()` (not `.find()`) across `swapGroups` so `["MMM-MyScoreboard", "MMM-NextUp"]` and `["MMM-MyScoreboard", "MMM-HackerNews"]` allow `MMM-NextUp` and `MMM-HackerNews` to stack together in `top_right` while both hide when `MMM-MyScoreboard` is shown.
 - **Wi-Fi Presence Auto-Sleep & Quiet Hours:**
@@ -86,7 +86,7 @@ See [DEV_SETUP.md](./DEV_SETUP.md) for local preview (`1080 × 1920` in Chrome D
 - **CTA GTFS-RT (`MMM-CTA-Map`):** Uses snake_case keys (`vehicle.trip.route_id`, `vehicle.position.{latitude,longitude,bearing}`, `vehicle.vehicle.{id,label}`). L trains omit `bearing`. Key bus trails by `${type}:${vehicle.vehicle.id}` (top-level `entity.id` is sequential).
 - **Museum Art (`MMM-AmbientArt`):** `www.artic.edu/iiif/2/` blocks Chromium `<img>` loads via Cloudflare WAF; use **Cleveland Museum of Art CC0 Open Access** (`openaccess-api.clevelandart.org` → `openaccess-cdn.clevelandart.org`), filtering by `height / width >= 0.85` for portrait framing.
 - **ESPN Scoreboard (`MMM-GameDay`):** Omit `?dates=...` on ESPN scoreboard URLs (`football/nfl`, `soccer/eng.1`, `soccer/esp.1`, `soccer/uefa.champions`) to reliably fetch the active week/matchday slate.
-- **Flight Radar (`MMM-FlightRadar`):** `https://api.adsb.lol/v2/point/{lat}/{lng}/{radiusNm}` is free, zero-key, and returns live ADS-B callsigns, aircraft types, baro altitude, ground speed, and heading.
+- **Flight Radar (`MMM-FlightRadar`):** Uses `https://opendata.adsb.fi/api/v2/lat/{lat}/lon/{lng}/dist/{radiusNm}` as primary free zero-key ADS-B feed with automatic failover and per-provider `429` backoff to `https://api.adsb.lol/v2/point/{lat}/{lng}/{radiusNm}`.
 - **Calendar (`MMM-NextUp`):** Reuses MagicMirror's root `node-ical` package (no extra `npm install`). Requires `.ics` feeds (Google Calendar web `embed` / `cid` links are HTML pages and won't parse).
 - **Plex (`MMM-MyPlex`):** Shared servers hide "View XML"; use Plex PIN OAuth (`https://plex.tv/api/v2/pins?strong=true`) + `/api/v2/resources` to obtain the token and direct HTTPS host.
 - **Known third-party noise:** `MMM-OnSpotify` may log `TypeError: Cannot read properties of undefined (reading 'toLocaleUpperCase')` when Spotify is idle on Page 0; unrelated to custom modules.
@@ -141,6 +141,7 @@ Always render and inspect a **`1080 × 1920` screenshot** before considering UI 
 - `modules/MMM-MiniSpotify` → `git@github.com:sarthaksin1857/MMM-MiniSpotify.git`
 - `modules/MMM-HackerNews` → `git@github.com:sarthaksin1857/MMM-HackerNews.git`
 - `modules/MMM-SkyCycle` → `git@github.com:sarthaksin1857/MMM-SkyCycle.git`
+- `modules/MMM-MyPlex` (fork) → `git@github.com:sarthaksin1857/MMM-MyPlex.git` (poster transcoding + hidden timer guard)
 
 ---
 
